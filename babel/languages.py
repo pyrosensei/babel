@@ -51,6 +51,8 @@ def get_territory_language_info(
 
     The dictionary is keyed by language code; the values are dicts with more information.
 
+    Changes to the returned dictionaries do not affect subsequent lookups.
+
     The following keys are currently known for the values:
 
     * `population_percent`: The percentage of the territory's population speaking the
@@ -69,4 +71,5 @@ def get_territory_language_info(
     :return: Language information dictionary
     """
     territory = str(territory).upper()
-    return get_global("territory_languages").get(territory, {}).copy()
+    languages = get_global("territory_languages").get(territory, {})
+    return {language: info.copy() for language, info in languages.items()}
